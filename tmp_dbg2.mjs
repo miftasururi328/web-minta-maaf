@@ -1,0 +1,15 @@
+﻿import { chromium } from 'file:///C:/Users/MSI_ics/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs';
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const page = await context.newPage();
+await page.goto('http://localhost:8765/', { waitUntil: 'load', timeout: 30000 });
+await page.waitForTimeout(1500);
+await page.locator('.gallery__item').nth(3).scrollIntoViewIfNeeded();
+await page.locator('.gallery__item').nth(3).click();
+await page.waitForTimeout(400);
+const box = await page.locator('#lightboxNext').boundingBox();
+const vis = await page.locator('#lightboxNext').isVisible();
+const vp = page.viewportSize();
+console.log(JSON.stringify({box, vis, vp}));
+await page.screenshot({ path: 'D:/web khusus/shots/m-lb-debug.png', fullPage: false });
+await browser.close();

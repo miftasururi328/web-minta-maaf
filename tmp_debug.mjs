@@ -1,0 +1,12 @@
+﻿import { chromium } from 'file:///C:/Users/MSI_ics/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs';
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const page = await context.newPage();
+const fails = [];
+page.on('requestfailed', r => fails.push(r.url() + ' :: ' + r.failure()?.errorText));
+page.on('pageerror', e => fails.push('PAGEERR:'+String(e)));
+await page.goto('http://localhost:8765/', { waitUntil: 'load', timeout: 30000 });
+await page.waitForTimeout(2000);
+console.log('---');
+fails.forEach(f => console.log(f));
+await browser.close();

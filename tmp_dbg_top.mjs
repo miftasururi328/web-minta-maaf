@@ -1,0 +1,14 @@
+﻿import { chromium } from 'file:///C:/Users/MSI_ics/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs';
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const context = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+const page = await context.newPage();
+await page.goto('http://localhost:8765/', { waitUntil: 'networkidle', timeout: 30000 });
+await page.waitForTimeout(1200);
+await page.locator('#closing').scrollIntoViewIfNeeded();
+await page.waitForTimeout(500);
+const before = await page.evaluate(()=>({y:window.scrollY, vis:document.getElementById('backTop').classList.contains('is-visible'), pe:getComputedStyle(document.getElementById('backTop')).pointerEvents, rect:document.getElementById('backTop').getBoundingClientRect().toJSON()}));
+await page.locator('#backTop').click({timeout:3000});
+await page.waitForTimeout(1000);
+const after = await page.evaluate(()=>({y:window.scrollY}));
+console.log(JSON.stringify({before,after}));
+await browser.close();

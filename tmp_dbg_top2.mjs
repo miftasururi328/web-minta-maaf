@@ -1,0 +1,17 @@
+﻿import { chromium } from 'file:///C:/Users/MSI_ics/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs';
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const context = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+const page = await context.newPage();
+await page.goto('http://localhost:8765/', { waitUntil: 'networkidle', timeout: 30000 });
+await page.waitForTimeout(1200);
+await page.locator('#closing').scrollIntoViewIfNeeded();
+await page.waitForTimeout(500);
+console.log(await page.evaluate(()=>window.scrollY));
+await page.locator('#backTop').click();
+await page.waitForTimeout(300);
+console.log(await page.evaluate(()=>window.scrollY));
+await page.waitForTimeout(700);
+console.log(await page.evaluate(()=>window.scrollY));
+await page.waitForTimeout(1500);
+console.log(await page.evaluate(()=>window.scrollY));
+await browser.close();

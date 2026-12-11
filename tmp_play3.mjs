@@ -1,0 +1,12 @@
+﻿import { chromium } from 'file:///C:/Users/MSI_ics/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs';
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const context = await browser.newContext();
+const page = await context.newPage();
+await page.goto('http://localhost:8765/', { waitUntil: 'networkidle', timeout: 30000 });
+await page.waitForTimeout(800);
+await page.locator('#musicTrack').selectOption('music-soft.ogg');
+await page.locator('#openLetterBtn').click();
+await page.waitForTimeout(1600);
+const s1 = await page.evaluate(() => { const a=document.getElementById('bgMusic'); return {paused:a.paused, cur:a.currentTime, dur:a.duration, src:a.currentSrc, err:a.error?.code||null, ready:a.readyState}; });
+console.log(JSON.stringify(s1));
+await browser.close();
